@@ -7,11 +7,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <img src="/img/logo.png" alt="Naidu Photography" className="h-12 object-contain" />
-              <div>
-                <p className="text-white font-bold text-sm tracking-[0.15em] uppercase leading-none">Naidu</p>
-                <p className="text-yellow-400 text-xs tracking-[0.2em] uppercase">Photography</p>
-              </div>
+              <img src="/img/naidu-logo.png" alt="Naidu Photography" className="h-14 w-14 object-contain rounded-full" />
             </div>
             <p className="text-white/50 text-sm leading-relaxed">
               Turning Moments into Memories. Based in Visakhapatnam, India — capturing life's most cherished celebrations.

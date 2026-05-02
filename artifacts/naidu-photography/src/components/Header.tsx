@@ -32,12 +32,8 @@ export default function Header() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-        <Link href="/" data-testid="link-logo" className="flex items-center gap-3">
-          <img src="/img/logo.png" alt="Naidu Photography" className="h-10 object-contain" />
-          <div className="hidden sm:block">
-            <p className="text-white font-bold text-sm tracking-[0.15em] uppercase leading-none">Naidu</p>
-            <p className="text-yellow-400 text-xs tracking-[0.2em] uppercase">Photography</p>
-          </div>
+        <Link href="/" data-testid="link-logo" className="flex items-center">
+          <img src="/img/naidu-logo.png" alt="Naidu Photography" className="h-12 w-12 object-contain rounded-full" />
         </Link>
 
         <nav className="hidden md:flex items-center gap-8" data-testid="nav-desktop">
