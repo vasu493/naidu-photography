@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Naidu Photography</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --gold: #c8a96e; --gold-dark: #b8955a; --bg: #0d0d0d; --panel: #1a1a1a;
+      --panel2: #222; --border: #2d2d2d; --text: #e0e0e0; --muted: #888;
+      --red: #e05555; --green: #55c46a; --blue: #5588ee;
+    }
+    body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', sans-serif; min-height: 100vh; }
+    .sidebar {
+      position: fixed; top: 0; left: 0; width: 220px; height: 100vh;
+      background: var(--panel); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; z-index: 100; overflow-y: auto;
+    }
+    .sidebar-logo { padding: 20px 18px; border-bottom: 1px solid var(--border); text-align: center; }
+    .sidebar-logo img { width: 50px; margin-bottom: 8px; }
+    .sidebar-logo h2 { color: var(--gold); font-size: 11px; letter-spacing: 2px; }
+    .sidebar-logo p { color: var(--muted); font-size: 10px; margin-top: 2px; }
+    .nav-items { flex: 1; padding: 14px 0; }
+    .nav-item {
+      display: flex; align-items: center; gap: 10px; padding: 11px 18px;
+      cursor: pointer; color: var(--muted); font-size: 12px; letter-spacing: 1px;
+      transition: all 0.2s; border-left: 3px solid transparent;
+    }
+    .nav-item:hover { color: var(--text); background: #222; }
+    .nav-item.active { color: var(--gold); border-left-color: var(--gold); background: #1f1a10; }
+    .nav-item .icon { font-size: 16px; width: 20px; text-align: center; }
+    .sidebar-footer { padding: 16px; border-top: 1px solid var(--border); }
+    .btn-logout { width: 100%; background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 8px; border-radius: 4px; cursor: pointer; font-size: 11px; letter-spacing: 1px; transition: all 0.2s; }
+    .btn-logout:hover { border-color: var(--red); color: var(--red); }
+    .main { margin-left: 220px; padding: 28px; min-height: 100vh; }
+    .page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+    .page-header h1 { font-size: 18px; letter-spacing: 2px; color: #fff; }
+    .page-header p { color: var(--muted); font-size: 12px; margin-top: 3px; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .cat-filter { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .cat-btn { background: var(--panel2); border: 1px solid var(--border); color: var(--muted); padding: 6px 14px; border-radius: 20px; font-size: 11px; letter-spacing: 1px; cursor: pointer; transition: all 0.2s; }
+    .cat-btn.active, .cat-btn:hover { background: var(--gold); color: #000; border-color: var(--gold); }
+    .stats-bar { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+    .stat-card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 14px 18px; flex: 1; min-width: 110px; }
+    .stat-card .num { font-size: 24px; font-weight: 700; color: var(--gold); }
+    .stat-card .label { font-size: 10px; color: var(--muted); letter-spacing: 1px; margin-top: 2px; }
+    .btn-add { background: var(--gold); color: #000; border: none; padding: 9px 20px; border-radius: 4px; font-size: 12px; font-weight: 700; letter-spacing: 1px; cursor: pointer; transition: background 0.2s; }
+    .btn-add:hover { background: var(--gold-dark); }
+    .table-wrap { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; }
+    thead { background: #222; }
+    thead th { padding: 11px 14px; text-align: left; font-size: 10px; letter-spacing: 1.5px; color: var(--muted); }
+    tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #1e1e1e; }
+    tbody td { padding: 11px 14px; font-size: 13px; vertical-align: middle; }
+    .thumb-preview { width: 60px; height: 40px; object-fit: cover; border-radius: 4px; background: #333; }
+    .thumb-circle { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; background: #333; }
+    .no-thumb { width: 60px; height: 40px; background: #2a2a2a; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #555; }
+    .cat-badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 10px; letter-spacing: 0.5px; font-weight: 600; }
+    .cat-birthday { background: #2a1a3a; color: #b87fda; }
+    .cat-pre-wedding { background: #1a2a3a; color: #7faadd; }
+    .cat-haldi { background: #2a2a1a; color: #d4c070; }
+    .cat-half-saree { background: #2a1a2a; color: #d47fa0; }
+    .cat-shorts-reels { background: #1a2a2a; color: #70c4c4; }
+    .btn-sm { padding: 5px 11px; border-radius: 3px; font-size: 11px; cursor: pointer; border: none; margin-right: 4px; letter-spacing: 0.5px; transition: opacity 0.2s; }
+    .btn-sm:hover { opacity: 0.8; }
+    .btn-edit { background: #2a3a5a; color: #7faaee; }
+    .btn-delete { background: #3a1a1a; color: #e07070; }
+    .btn-copy { background: #1a3a2a; color: #70d4a0; }
+    .link-cell a { color: var(--gold); text-decoration: none; font-size: 12px; }
+    .link-cell a:hover { text-decoration: underline; }
+    .link-cell { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Image Library */
+    .upload-zone { border: 2px dashed var(--border); border-radius: 8px; padding: 30px; text-align: center; cursor: pointer; transition: border-color 0.2s; margin-bottom: 20px; }
+    .upload-zone:hover { border-color: var(--gold); }
+    .upload-zone input { display: none; }
+    .upload-zone p { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+    .upload-zone .upload-icon { font-size: 36px; margin-bottom: 10px; }
+    .btn-upload { background: var(--gold); color: #000; border: none; padding: 9px 20px; border-radius: 4px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .img-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .img-card { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+    .img-card img { width: 100%; height: 110px; object-fit: cover; display: block; }
+    .img-card-body { padding: 8px; }
+    .img-path { font-size: 10px; color: var(--muted); word-break: break-all; margin-bottom: 6px; font-family: monospace; }
+    .img-card-actions { display: flex; gap: 6px; }
+    .img-card-actions button { flex: 1; padding: 4px; font-size: 10px; border: none; border-radius: 3px; cursor: pointer; }
+    .btn-copy-path { background: #1a3a2a; color: #70d4a0; }
+    .btn-del-img { background: #3a1a1a; color: #e07070; }
+    .empty-lib { text-align: center; padding: 40px; color: var(--muted); }
+
+    /* Modal */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 999; align-items: center; justify-content: center; }
+    .modal-overlay.open { display: flex; }
+    .modal { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 28px; width: 100%; max-width: 500px; max-height: 88vh; overflow-y: auto; }
+    .modal h2 { font-size: 15px; letter-spacing: 2px; margin-bottom: 20px; color: #fff; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; color: var(--muted); font-size: 11px; letter-spacing: 1px; margin-bottom: 5px; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; background: #111; border: 1px solid var(--border); border-radius: 4px; padding: 9px 13px; color: #fff; font-size: 13px; outline: none; transition: border-color 0.2s; font-family: inherit; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+    .form-group textarea { resize: vertical; min-height: 75px; }
+    .form-group select option { background: #222; }
+    .thumb-hint { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .thumb-hint span { color: var(--gold); }
+    .modal-actions { display: flex; gap: 10px; margin-top: 20px; justify-content: flex-end; }
+    .btn-cancel { background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 8px 18px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+    .btn-cancel:hover { border-color: #555; color: var(--text); }
+    .btn-save { background: var(--gold); color: #000; border: none; padding: 8px 20px; border-radius: 4px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .btn-save:hover { background: var(--gold-dark); }
+    .browse-btn { background: #1a2a3a; color: #7faaee; border: none; padding: 7px 13px; border-radius: 4px; font-size: 11px; cursor: pointer; margin-top: 6px; }
+
+    /* Image picker modal */
+    .img-picker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; max-height: 400px; overflow-y: auto; padding: 4px; }
+    .img-pick-item { cursor: pointer; border: 2px solid transparent; border-radius: 6px; overflow: hidden; transition: border-color 0.2s; }
+    .img-pick-item:hover { border-color: var(--gold); }
+    .img-pick-item img { width: 100%; height: 80px; object-fit: cover; display: block; }
+    .img-pick-item p { font-size: 9px; color: var(--muted); padding: 4px 5px; word-break: break-all; background: #111; }
+
+    /* Settings */
+    .settings-card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 26px; max-width: 420px; }
+    .settings-card h3 { font-size: 13px; letter-spacing: 2px; margin-bottom: 18px; color: #fff; }
+    .empty-state { text-align: center; padding: 50px 20px; color: var(--muted); }
+    .empty-state p { font-size: 13px; margin-bottom: 12px; }
+    .toast { position: fixed; bottom: 28px; right: 28px; z-index: 9999; background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 12px 20px; font-size: 13px; color: var(--text); transform: translateY(80px); opacity: 0; transition: all 0.3s; }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast.success { border-left: 3px solid var(--green); }
+    .toast.error { border-left: 3px solid var(--red); }
+    @media (max-width: 768px) {
+      .sidebar { width: 55px; }
+      .sidebar-logo h2, .sidebar-logo p, .nav-item span, .btn-logout { display: none; }
+      .nav-item { justify-content: center; padding: 14px; }
+      .main { margin-left: 55px; padding: 18px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <img src="/img/logo.png" alt="Logo" onerror="this.style.display='none'">
+    <h2>NAIDU PHOTOGRAPHY</h2>
+    <p>Admin Panel</p>
+  </div>
+  <div class="nav-items">
+    <div class="nav-item active" onclick="showTab('portfolio',this)"><span class="icon">🎬</span><span>Portfolio</span></div>
+    <div class="nav-item" onclick="showTab('latestposts',this)"><span class="icon">📱</span><span>Latest Posts</span></div>
+    <div class="nav-item" onclick="showTab('services',this)"><span class="icon">⚙️</span><span>Services</span></div>
+    <div class="nav-item" onclick="showTab('team',this)"><span class="icon">👥</span><span>Team</span></div>
+    <div class="nav-item" onclick="showTab('reviews',this)"><span class="icon">⭐</span><span>Reviews</span></div>
+    <div class="nav-item" onclick="showTab('images',this)"><span class="icon">🖼️</span><span>Images</span></div>
+    <div class="nav-item" onclick="showTab('settings',this)"><span class="icon">🔑</span><span>Settings</span></div>
+    <div class="nav-item" onclick="window.open('/','_blank')"><span class="icon">🌐</span><span>View Site</span></div>
+  </div>
+  <div class="sidebar-footer"><button class="btn-logout" onclick="logout()">LOGOUT</button></div>
+</nav>
+
+<div class="main">
+
+  <!-- PORTFOLIO TAB -->
+  <div class="tab-content active" id="tab-portfolio">
+    <div class="page-header">
+      <div><h1>PORTFOLIO</h1><p>Manage all portfolio items and categories</p></div>
+      <button class="btn-add" onclick="openAddPortfolio()">+ ADD ITEM</button>
+    </div>
+    <div class="stats-bar" id="portfolio-stats"></div>
+    <div class="cat-filter">
+      <button class="cat-btn active" onclick="filterPortfolio('all',this)">ALL</button>
+      <button class="cat-btn" onclick="filterPortfolio('pre-wedding',this)">PRE-WEDDING</button>
+      <button class="cat-btn" onclick="filterPortfolio('birthday',this)">BIRTHDAY</button>
+      <button class="cat-btn" onclick="filterPortfolio('haldi',this)">HALDI</button>
+      <button class="cat-btn" onclick="filterPortfolio('half-saree',this)">HALF SAREE</button>
+      <button class="cat-btn" onclick="filterPortfolio('shorts-reels',this)">SHORTS & REELS</button>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>THUMBNAIL</th><th>TITLE</th><th>CATEGORY</th><th>LINK</th><th>ACTIONS</th></tr></thead>
+      <tbody id="portfolio-tbody"></tbody>
+    </table></div>
+  </div>
+
+  <!-- LATEST POSTS TAB -->
+  <div class="tab-content" id="tab-latestposts">
+    <div class="page-header">
+      <div><h1>LATEST POSTS</h1><p>Manage trending posts shown on the home page gallery</p></div>
+      <button class="btn-add" onclick="openAddPost()">+ ADD POST</button>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>THUMBNAIL</th><th>TITLE</th><th>SIZE</th><th>LINK</th><th>ACTIONS</th></tr></thead>
+      <tbody id="posts-tbody"></tbody>
+    </table></div>
+  </div>
+
+  <!-- SERVICES TAB -->
+  <div class="tab-content" id="tab-services">
+    <div class="page-header">
+      <div><h1>SERVICES</h1><p>Manage the services displayed on your website</p></div>
+      <button class="btn-add" onclick="openAddService()">+ ADD SERVICE</button>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>ICON</th><th>TITLE</th><th>DESCRIPTION</th><th>ACTIONS</th></tr></thead>
+      <tbody id="services-tbody"></tbody>
+    </table></div>
+  </div>
+
+  <!-- TEAM TAB -->
+  <div class="tab-content" id="tab-team">
+    <div class="page-header">
+      <div><h1>TEAM</h1><p>Manage team members shown on the website</p></div>
+      <button class="btn-add" onclick="openAddTeam()">+ ADD MEMBER</button>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>PHOTO</th><th>NAME</th><th>ROLE</th><th>INSTAGRAM</th><th>ACTIONS</th></tr></thead>
+      <tbody id="team-tbody"></tbody>
+    </table></div>
+  </div>
+
+  <!-- REVIEWS TAB -->
+  <div class="tab-content" id="tab-reviews">
+    <div class="page-header">
+      <div><h1>REVIEWS</h1><p>Manage customer testimonials and reviews</p></div>
+      <button class="btn-add" onclick="openAddReview()">+ ADD REVIEW</button>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>PHOTO</th><th>NAME</th><th>ROLE</th><th>REVIEW</th><th>ACTIONS</th></tr></thead>
+      <tbody id="reviews-tbody"></tbody>
+    </table></div>
+  </div>
+
+  <!-- IMAGES TAB -->
+  <div class="tab-content" id="tab-images">
+    <div class="page-header">
+      <div><h1>IMAGE LIBRARY</h1><p>Upload images — copy the path to use as thumbnails</p></div>
+    </div>
+    <div class="upload-zone" onclick="document.getElementById('file-input').click()">
+      <div class="upload-icon">📤</div>
+      <p>Click to select images to upload<br><small style="color:#555">JPG, PNG, GIF, WEBP — max 10MB</small></p>
+      <input type="file" id="file-input" accept="image/*" multiple onchange="uploadImages(this)">
+      <button class="btn-upload" onclick="event.stopPropagation();document.getElementById('file-input').click()">CHOOSE FILES</button>
+    </div>
+    <div id="upload-progress" style="margin-bottom:16px;display:none">
+      <div style="background:#222;border-radius:4px;height:4px"><div id="progress-bar" style="background:var(--gold);height:4px;border-radius:4px;width:0;transition:width 0.3s"></div></div>
+      <p style="font-size:12px;color:var(--muted);margin-top:6px" id="progress-text">Uploading...</p>
+    </div>
+    <div id="img-library"></div>
+  </div>
+
+  <!-- SETTINGS TAB -->
+  <div class="tab-content" id="tab-settings">
+    <div class="page-header"><div><h1>SETTINGS</h1><p>Update counters and admin password</p></div></div>
+    <div class="settings-card" style="max-width:580px;margin-bottom:24px">
+      <h3>📊 STATS COUNTER NUMBERS</h3>
+      <p style="color:var(--muted);font-size:12px;margin-bottom:18px">These numbers animate on the Home and About pages.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div class="form-group"><label>COMPLETED PROJECTS</label><input type="number" id="c-completed" placeholder="e.g. 1781" min="0"></div>
+        <div class="form-group"><label>HAPPY CLIENTS</label><input type="number" id="c-happy" placeholder="e.g. 2318" min="0"></div>
+        <div class="form-group"><label>BUSINESS CLIENTS</label><input type="number" id="c-business" placeholder="e.g. 128" min="0"></div>
+        <div class="form-group"><label>INDIVIDUAL CLIENTS</label><input type="number" id="c-individual" placeholder="e.g. 2132" min="0"></div>
+      </div>
+      <button class="btn-save" onclick="saveCounters()">UPDATE COUNTERS</button>
+    </div>
+    <div class="settings-card">
+      <h3>🔑 CHANGE PASSWORD</h3>
+      <div class="form-group"><label>CURRENT PASSWORD</label><input type="password" id="s-current" placeholder="Enter current password"></div>
+      <div class="form-group"><label>NEW PASSWORD</label><input type="password" id="s-new" placeholder="Enter new password"></div>
+      <div class="form-group"><label>CONFIRM NEW PASSWORD</label><input type="password" id="s-confirm" placeholder="Confirm new password"></div>
+      <button class="btn-save" onclick="changePassword()">UPDATE PASSWORD</button>
+    </div>
+  </div>
+</div>
+
+<!-- PORTFOLIO MODAL -->
+<div class="modal-overlay" id="portfolio-modal">
+  <div class="modal">
+    <h2 id="portfolio-modal-title">ADD PORTFOLIO ITEM</h2>
+    <input type="hidden" id="p-id">
+    <div class="form-group"><label>CATEGORY *</label>
+      <select id="p-category">
+        <option value="pre-wedding">Pre-Wedding</option>
+        <option value="birthday">Birthday</option>
+        <option value="haldi">Haldi</option>
+        <option value="half-saree">Half Saree</option>
+        <option value="shorts-reels">Shorts & Reels</option>
+      </select>
+    </div>
+    <div class="form-group"><label>TITLE *</label><input type="text" id="p-title" placeholder="e.g. KUMAR + ANJALI Pre-Wedding"></div>
+    <div class="form-group"><label>YOUTUBE / INSTAGRAM LINK *</label><input type="url" id="p-link" placeholder="https://www.youtube.com/watch?v=..." oninput="autoThumb()"></div>
+    <div class="form-group">
+      <label>THUMBNAIL IMAGE PATH</label>
+      <input type="text" id="p-thumbnail" placeholder="Auto-filled for YouTube, or pick from library">
+      <p class="thumb-hint">For <span>YouTube</span>: auto-filled. For <span>Instagram/custom</span>: upload to Images tab then pick below.</p>
+      <button class="browse-btn" onclick="openImagePicker('p-thumbnail')">📁 Browse Image Library</button>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('portfolio-modal')">CANCEL</button>
+      <button class="btn-save" onclick="savePortfolio()">SAVE ITEM</button>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICE MODAL -->
+<div class="modal-overlay" id="service-modal">
+  <div class="modal">
+    <h2 id="service-modal-title">ADD SERVICE</h2>
+    <input type="hidden" id="sv-id">
+    <div class="form-group"><label>TITLE *</label><input type="text" id="sv-title" placeholder="e.g. WEDDING PHOTOGRAPHY"></div>
+    <div class="form-group"><label>DESCRIPTION *</label><textarea id="sv-description" placeholder="Describe this service..."></textarea></div>
+    <div class="form-group"><label>ICON</label>
+      <select id="sv-icon">
+        <option value="img/icons/si-1.png">Icon 1</option>
+        <option value="img/icons/si-2.png">Icon 2</option>
+        <option value="img/icons/si-3.png">Icon 3</option>
+        <option value="img/icons/si-4.png">Icon 4</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('service-modal')">CANCEL</button>
+      <button class="btn-save" onclick="saveService()">SAVE SERVICE</button>
+    </div>
+  </div>
+</div>
+
+<!-- TEAM MODAL -->
+<div class="modal-overlay" id="team-modal">
+  <div class="modal">
+    <h2 id="team-modal-title">ADD TEAM MEMBER</h2>
+    <input type="hidden" id="tm-id">
+    <div class="form-group"><label>FULL NAME *</label><input type="text" id="tm-name" placeholder="e.g. D M NAIDU"></div>
+    <div class="form-group"><label>ROLE / DESIGNATION *</label><input type="text" id="tm-role" placeholder="e.g. DIRECTOR & DESIGNER"></div>
+    <div class="form-group">
+      <label>PHOTO PATH</label>
+      <input type="text" id="tm-photo" placeholder="e.g. img/team/team-1.jpg">
+      <button class="browse-btn" onclick="openImagePicker('tm-photo')">📁 Browse Image Library</button>
+    </div>
+    <div class="form-group"><label>INSTAGRAM LINK</label><input type="url" id="tm-instagram" placeholder="https://www.instagram.com/..."></div>
+    <div class="form-group"><label>FACEBOOK LINK</label><input type="url" id="tm-facebook" placeholder="https://www.facebook.com/..."></div>
+    <div class="form-group"><label>YOUTUBE LINK</label><input type="url" id="tm-youtube" placeholder="https://www.youtube.com/..."></div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('team-modal')">CANCEL</button>
+      <button class="btn-save" onclick="saveTeam()">SAVE MEMBER</button>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEW MODAL -->
+<div class="modal-overlay" id="review-modal">
+  <div class="modal">
+    <h2 id="review-modal-title">ADD REVIEW</h2>
+    <input type="hidden" id="rv-id">
+    <div class="form-group"><label>CUSTOMER NAME *</label><input type="text" id="rv-name" placeholder="e.g. Divya Reddy"></div>
+    <div class="form-group"><label>ROLE (Bride, Groom, etc.)</label><input type="text" id="rv-role" placeholder="e.g. Bride"></div>
+    <div class="form-group"><label>REVIEW TEXT *</label><textarea id="rv-review" placeholder="What did the customer say..."></textarea></div>
+    <div class="form-group">
+      <label>PHOTO PATH</label>
+      <input type="text" id="rv-photo" placeholder="e.g. img/testimonial/ta-1.jpg">
+      <button class="browse-btn" onclick="openImagePicker('rv-photo')">📁 Browse Image Library</button>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('review-modal')">CANCEL</button>
+      <button class="btn-save" onclick="saveReview()">SAVE REVIEW</button>
+    </div>
+  </div>
+</div>
+
+<!-- LATEST POST MODAL -->
+<div class="modal-overlay" id="post-modal">
+  <div class="modal">
+    <h2 id="post-modal-title">ADD LATEST POST</h2>
+    <input type="hidden" id="wp-id">
+    <div class="form-group"><label>TITLE *</label><input type="text" id="wp-title" placeholder="e.g. Village Aerial View"></div>
+    <div class="form-group"><label>SUBTITLE 1 (location/category)</label><input type="text" id="wp-subtitle1" placeholder="e.g. gokivada"></div>
+    <div class="form-group"><label>SUBTITLE 2 (optional)</label><input type="text" id="wp-subtitle2" placeholder="e.g. visakhapatnam"></div>
+    <div class="form-group"><label>YOUTUBE / INSTAGRAM LINK *</label><input type="url" id="wp-link" placeholder="https://www.youtube.com/watch?v=..." oninput="autoPostThumb()"></div>
+    <div class="form-group">
+      <label>THUMBNAIL IMAGE PATH</label>
+      <input type="text" id="wp-thumbnail" placeholder="Auto-filled for YouTube, or pick from library">
+      <button class="browse-btn" onclick="openImagePicker('wp-thumbnail')">📁 Browse Image Library</button>
+    </div>
+    <div class="form-group"><label>GRID SIZE</label>
+      <select id="wp-size">
+        <option value="small">Small</option>
+        <option value="wide">Wide (2x width)</option>
+        <option value="large">Large (tall)</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('post-modal')">CANCEL</button>
+      <button class="btn-save" onclick="savePost()">SAVE POST</button>
+    </div>
+  </div>
+</div>
+
+<!-- IMAGE PICKER MODAL -->
+<div class="modal-overlay" id="img-picker-modal">
+  <div class="modal" style="max-width:600px">
+    <h2>SELECT IMAGE FROM LIBRARY</h2>
+    <p style="color:var(--muted);font-size:12px;margin-bottom:14px">Click an image to use its path</p>
+    <div class="img-picker-grid" id="img-picker-grid"></div>
+    <div class="modal-actions"><button class="btn-cancel" onclick="closeModal('img-picker-modal')">CANCEL</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let portfolioData = [], servicesData = [], teamData = [], reviewsData = [], postsData = [];
+let currentFilter = 'all';
+let pickerTargetId = null;
+
+async function checkAuth() {
+  const r = await fetch('/api/admin/check');
+  const d = await r.json();
+  if (!d.loggedIn) window.location.href = '/admin/login';
+}
+
+function showTab(name, el) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  if (el) el.classList.add('active');
+  if (name === 'portfolio') loadPortfolio();
+  if (name === 'latestposts') loadPosts();
+  if (name === 'services') loadServices();
+  if (name === 'team') loadTeam();
+  if (name === 'reviews') loadReviews();
+  if (name === 'images') loadImages();
+  if (name === 'settings') loadCounters();
+}
+
+// ---- PORTFOLIO ----
+async function loadPortfolio() {
+  const r = await fetch('/api/portfolio');
+  portfolioData = await r.json();
+  renderPortfolio(); renderStats();
+}
+function renderStats() {
+  const cats = ['pre-wedding','birthday','haldi','half-saree','shorts-reels'];
+  const labels = {'pre-wedding':'Pre-Wedding','birthday':'Birthday','haldi':'Haldi','half-saree':'Half Saree','shorts-reels':'Shorts & Reels'};
+  let html = `<div class="stat-card"><div class="num">${portfolioData.length}</div><div class="label">TOTAL</div></div>`;
+  cats.forEach(c => {
+    const cnt = portfolioData.filter(p => p.category === c).length;
+    html += `<div class="stat-card"><div class="num">${cnt}</div><div class="label">${labels[c].toUpperCase()}</div></div>`;
+  });
+  document.getElementById('portfolio-stats').innerHTML = html;
+}
+function catBadge(cat) {
+  const labels = {'pre-wedding':'PRE-WEDDING','birthday':'BIRTHDAY','haldi':'HALDI','half-saree':'HALF SAREE','shorts-reels':'SHORTS & REELS'};
+  return `<span class="cat-badge cat-${cat}">${labels[cat]||cat}</span>`;
+}
+function renderPortfolio() {
+  const filtered = currentFilter === 'all' ? portfolioData : portfolioData.filter(p => p.category === currentFilter);
+  const tbody = document.getElementById('portfolio-tbody');
+  if (!filtered.length) { tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state"><p>No items here.</p><button class="btn-add" onclick="openAddPortfolio()">+ ADD FIRST ITEM</button></div></td></tr>`; return; }
+  tbody.innerHTML = filtered.map(item => {
+    const t = item.thumbnail ? `<img class="thumb-preview" src="${item.thumbnail}" onerror="this.style.display='none'">` : '<div class="no-thumb">NO IMG</div>';
+    return `<tr><td>${t}</td><td>${item.title}</td><td>${catBadge(item.category)}</td>
+      <td class="link-cell"><a href="${item.link}" target="_blank">${item.link}</a></td>
+      <td><button class="btn-sm btn-edit" onclick="editPortfolio('${item.id}')">EDIT</button>
+      <button class="btn-sm btn-delete" onclick="deletePortfolio('${item.id}')">DELETE</button></td></tr>`;
+  }).join('');
+}
+function filterPortfolio(cat, btn) {
+  currentFilter = cat;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active'); renderPortfolio();
+}
+function openAddPortfolio() {
+  document.getElementById('portfolio-modal-title').textContent = 'ADD PORTFOLIO ITEM';
+  document.getElementById('p-id').value = '';
+  document.getElementById('p-category').value = 'pre-wedding';
+  document.getElementById('p-title').value = '';
+  document.getElementById('p-link').value = '';
+  document.getElementById('p-thumbnail').value = '';
+  document.getElementById('portfolio-modal').classList.add('open');
+}
+function editPortfolio(id) {
+  const item = portfolioData.find(p => p.id === id); if (!item) return;
+  document.getElementById('portfolio-modal-title').textContent = 'EDIT PORTFOLIO ITEM';
+  document.getElementById('p-id').value = item.id;
+  document.getElementById('p-category').value = item.category;
+  document.getElementById('p-title').value = item.title;
+  document.getElementById('p-link').value = item.link;
+  document.getElementById('p-thumbnail').value = item.thumbnail || '';
+  document.getElementById('portfolio-modal').classList.add('open');
+}
+function autoThumb() {
+  const link = document.getElementById('p-link').value;
+  const m = link.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]+)/);
+  if (m) document.getElementById('p-thumbnail').value = `https://img.youtube.com/vi/${m[1]}/maxresdefault.jpg`;
+}
+async function savePortfolio() {
+  const id = document.getElementById('p-id').value;
+  const body = { category: document.getElementById('p-category').value, title: document.getElementById('p-title').value.trim(), link: document.getElementById('p-link').value.trim(), thumbnail: document.getElementById('p-thumbnail').value.trim() };
+  if (!body.title || !body.link) return showToast('Title and Link are required','error');
+  const r = await fetch(id ? `/api/admin/portfolio/${id}` : '/api/admin/portfolio', { method: id ? 'PUT' : 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+  const d = await r.json();
+  if (d.success) { closeModal('portfolio-modal'); showToast(id ? 'Item updated!' : 'Item added!','success'); loadPortfolio(); }
+  else showToast(d.error||'Error','error');
+}
+async function deletePortfolio(id) {
+  if (!confirm('Delete this portfolio item?')) return;
+  const r = await fetch(`/api/admin/portfolio/${id}`, {method:'DELETE'});
+  const d = await r.json();
+  if (d.success) { showToast('Deleted','success'); loadPortfolio(); }
+}
+
+// ---- SERVICES ----
+async function loadServices() {
+  const r = await fetch('/api/services');
+  servicesData = await r.json(); renderServices();
+}
+function renderServices() {
+  const tbody = document.getElementById('services-tbody');
+  if (!servicesData.length) { tbody.innerHTML = `<tr><td colspan="4"><div class="empty-state"><p>No services.</p></div></td></tr>`; return; }
+  tbody.innerHTML = servicesData.map(s => `<tr>
+    <td><img src="${s.icon}" style="width:34px;height:34px;object-fit:contain" onerror="this.style.display='none'"></td>
+    <td style="font-weight:600">${s.title}</td>
+    <td style="color:var(--muted);font-size:12px;max-width:260px">${s.description}</td>
+    <td><button class="btn-sm btn-edit" onclick="editService('${s.id}')">EDIT</button>
+    <button class="btn-sm btn-delete" onclick="deleteService('${s.id}')">DELETE</button></td></tr>`).join('');
+}
+function openAddService() {
+  document.getElementById('service-modal-title').textContent = 'ADD SERVICE';
+  document.getElementById('sv-id').value = '';
+  document.getElementById('sv-title').value = '';
+  document.getElementById('sv-description').value = '';
+  document.getElementById('sv-icon').value = 'img/icons/si-1.png';
+  document.getElementById('service-modal').classList.add('open');
+}
+function editService(id) {
+  const s = servicesData.find(x => x.id === id); if (!s) return;
+  document.getElementById('service-modal-title').textContent = 'EDIT SERVICE';
+  document.getElementById('sv-id').value = s.id;
+  document.getElementById('sv-title').value = s.title;
+  document.getElementById('sv-description').value = s.description;
+  document.getElementById('sv-icon').value = s.icon;
+  document.getElementById('service-modal').classList.add('open');
+}
+async function saveService() {
+  const id = document.getElementById('sv-id').value;
+  const body = { title: document.getElementById('sv-title').value.trim(), description: document.getElementById('sv-description').value.trim(), icon: document.getElementById('sv-icon').value };
+  if (!body.title || !body.description) return showToast('Title and Description required','error');
+  const r = await fetch(id ? `/api/admin/services/${id}` : '/api/admin/services', { method: id ? 'PUT' : 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+  const d = await r.json();
+  if (d.success) { closeModal('service-modal'); showToast(id ? 'Updated!' : 'Added!','success'); loadServices(); }
+  else showToast(d.error||'Error','error');
+}
+async function deleteService(id) {
+  if (!confirm('Delete this service?')) return;
+  const r = await fetch(`/api/admin/services/${id}`,{method:'DELETE'});
+  const d = await r.json();
+  if (d.success) { showToast('Deleted','success'); loadServices(); }
+}
+
+// ---- TEAM ----
+async function loadTeam() {
+  const r = await fetch('/api/team');
+  teamData = await r.json(); renderTeam();
+}
+function renderTeam() {
+  const tbody = document.getElementById('team-tbody');
+  if (!teamData.length) { tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state"><p>No team members yet.</p><button class="btn-add" onclick="openAddTeam()">+ ADD FIRST MEMBER</button></div></td></tr>`; return; }
+  tbody.innerHTML = teamData.map(t => {
+    const pic = t.photo ? `<img class="thumb-circle" src="${t.photo}" onerror="this.style.display='none'">` : '<div class="no-thumb" style="border-radius:50%;width:42px;height:42px">👤</div>';
+    return `<tr><td>${pic}</td><td style="font-weight:600">${t.name}</td><td style="color:var(--muted)">${t.role}</td>
+      <td class="link-cell"><a href="${t.instagram||'#'}" target="_blank">${t.instagram||'-'}</a></td>
+      <td><button class="btn-sm btn-edit" onclick="editTeam('${t.id}')">EDIT</button>
+      <button class="btn-sm btn-delete" onclick="deleteTeam('${t.id}')">DELETE</button></td></tr>`;
+  }).join('');
+}
+function openAddTeam() {
+  document.getElementById('team-modal-title').textContent = 'ADD TEAM MEMBER';
+  ['tm-id','tm-name','tm-role','tm-photo','tm-instagram','tm-facebook','tm-youtube'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('team-modal').classList.add('open');
+}
+function editTeam(id) {
+  const t = teamData.find(x => x.id === id); if (!t) return;
+  document.getElementById('team-modal-title').textContent = 'EDIT TEAM MEMBER';
+  document.getElementById('tm-id').value = t.id;
+  document.getElementById('tm-name').value = t.name;
+  document.getElementById('tm-role').value = t.role;
+  document.getElementById('tm-photo').value = t.photo||'';
+  document.getElementById('tm-instagram').value = t.instagram||'';
+  document.getElementById('tm-facebook').value = t.facebook||'';
+  document.getElementById('tm-youtube').value = t.youtube||'';
+  document.getElementById('team-modal').classList.add('open');
+}
+async function saveTeam() {
+  const id = document.getElementById('tm-id').value;
+  const body = { name: document.getElementById('tm-name').value.trim(), role: document.getElementById('tm-role').value.trim(), photo: document.getElementById('tm-photo').value.trim(), instagram: document.getElementById('tm-instagram').value.trim(), facebook: document.getElementById('tm-facebook').value.trim(), youtube: document.getElementById('tm-youtube').value.trim() };
+  if (!body.name || !body.role) return showToast('Name and Role required','error');
+  const r = await fetch(id ? `/api/admin/team/${id}` : '/api/admin/team', { method: id ? 'PUT' : 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+  const d = await r.json();
+  if (d.success) { closeModal('team-modal'); showToast(id ? 'Member updated!' : 'Member added!','success'); loadTeam(); }
+  else showToast(d.error||'Error','error');
+}
+async function deleteTeam(id) {
+  if (!confirm('Remove this team member?')) return;
+  const r = await fetch(`/api/admin/team/${id}`,{method:'DELETE'});
+  const d = await r.json();
+  if (d.success) { showToast('Removed','success'); loadTeam(); }
+}
+
+// ---- REVIEWS ----
+async function loadReviews() {
+  const r = await fetch('/api/reviews');
+  reviewsData = await r.json(); renderReviews();
+}
+function renderReviews() {
+  const tbody = document.getElementById('reviews-tbody');
+  if (!reviewsData.length) { tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state"><p>No reviews yet.</p><button class="btn-add" onclick="openAddReview()">+ ADD FIRST REVIEW</button></div></td></tr>`; return; }
+  tbody.innerHTML = reviewsData.map(rv => {
+    const pic = rv.photo ? `<img class="thumb-circle" src="${rv.photo}" onerror="this.style.display='none'">` : '<div style="width:42px;height:42px;border-radius:50%;background:#333;display:flex;align-items:center;justify-content:center">👤</div>';
+    const txt = rv.review.length > 80 ? rv.review.substring(0,80) + '...' : rv.review;
+    return `<tr><td>${pic}</td><td style="font-weight:600">${rv.name}</td><td style="color:var(--muted)">${rv.role||'-'}</td>
+      <td style="color:var(--muted);font-size:12px;max-width:240px">${txt}</td>
+      <td><button class="btn-sm btn-edit" onclick="editReview('${rv.id}')">EDIT</button>
+      <button class="btn-sm btn-delete" onclick="deleteReview('${rv.id}')">DELETE</button></td></tr>`;
+  }).join('');
+}
+function openAddReview() {
+  document.getElementById('review-modal-title').textContent = 'ADD REVIEW';
+  ['rv-id','rv-name','rv-role','rv-review','rv-photo'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('review-modal').classList.add('open');
+}
+function editReview(id) {
+  const rv = reviewsData.find(x => x.id === id); if (!rv) return;
+  document.getElementById('review-modal-title').textContent = 'EDIT REVIEW';
+  document.getElementById('rv-id').value = rv.id;
+  document.getElementById('rv-name').value = rv.name;
+  document.getElementById('rv-role').value = rv.role||'';
+  document.getElementById('rv-review').value = rv.review;
+  document.getElementById('rv-photo').value = rv.photo||'';
+  document.getElementById('review-modal').classList.add('open');
+}
+async function saveReview() {
+  const id = document.getElementById('rv-id').value;
+  const body = { name: document.getElementById('rv-name').value.trim(), role: document.getElementById('rv-role').value.trim(), review: document.getElementById('rv-review').value.trim(), photo: document.getElementById('rv-photo').value.trim() };
+  if (!body.name || !body.review) return showToast('Name and Review required','error');
+  const r = await fetch(id ? `/api/admin/reviews/${id}` : '/api/admin/reviews', { method: id ? 'PUT' : 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+  const d = await r.json();
+  if (d.success) { closeModal('review-modal'); showToast(id ? 'Review updated!' : 'Review added!','success'); loadReviews(); }
+  else showToast(d.error||'Error','error');
+}
+async function deleteReview(id) {
+  if (!confirm('Delete this review?')) return;
+  const r = await fetch(`/api/admin/reviews/${id}`,{method:'DELETE'});
+  const d = await r.json();
+  if (d.success) { showToast('Deleted','success'); loadReviews(); }
+}
+
+// ---- IMAGES ----
+let allImages = [];
+async function loadImages() {
+  const r = await fetch('/api/admin/images');
+  allImages = await r.json();
+  renderImageLibrary();
+}
+function renderImageLibrary() {
+  const el = document.getElementById('img-library');
+  if (!allImages.length) { el.innerHTML = '<div class="empty-lib"><p style="font-size:14px;margin-bottom:6px">No images uploaded yet.</p><p style="font-size:12px;color:#555">Upload images above to build your library.</p></div>'; return; }
+  el.innerHTML = '<div class="img-grid">' + allImages.map(img => `
+    <div class="img-card">
+      <img src="/${img.path}" alt="" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'110\'><rect fill=\'%23333\' width=\'150\' height=\'110\'/><text fill=\'%23666\' x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' dy=\'.3em\'>IMG</text></svg>'">
+      <div class="img-card-body">
+        <div class="img-path">${img.path}</div>
+        <div class="img-card-actions">
+          <button class="img-card-actions btn-copy-path" onclick="copyPath('${img.path}')">📋 Copy</button>
+          <button class="img-card-actions btn-del-img" onclick="deleteImage('${img.filename}')">🗑 Del</button>
+        </div>
+      </div>
+    </div>`).join('') + '</div>';
+}
+async function uploadImages(input) {
+  const files = Array.from(input.files);
+  if (!files.length) return;
+  const prog = document.getElementById('upload-progress');
+  const bar = document.getElementById('progress-bar');
+  const txt = document.getElementById('progress-text');
+  prog.style.display = 'block';
+  let done = 0;
+  for (const file of files) {
+    const fd = new FormData();
+    fd.append('image', file);
+    try {
+      const r = await fetch('/api/admin/upload', { method: 'POST', body: fd });
+      const d = await r.json();
+      if (!d.success) showToast('Failed: ' + file.name, 'error');
+    } catch { showToast('Upload error: ' + file.name, 'error'); }
+    done++;
+    bar.style.width = (done / files.length * 100) + '%';
+    txt.textContent = `Uploaded ${done} of ${files.length}`;
+  }
+  setTimeout(() => { prog.style.display = 'none'; bar.style.width = '0'; }, 1500);
+  input.value = '';
+  showToast(`${done} image(s) uploaded!`, 'success');
+  loadImages();
+}
+async function deleteImage(filename) {
+  if (!confirm('Delete this image from library?')) return;
+  const r = await fetch(`/api/admin/images/${filename}`, {method:'DELETE'});
+  const d = await r.json();
+  if (d.success) { showToast('Image deleted','success'); loadImages(); }
+}
+function copyPath(path) {
+  navigator.clipboard.writeText(path).then(() => showToast('Path copied: ' + path, 'success'));
+}
+
+// ---- IMAGE PICKER ----
+function openImagePicker(targetId) {
+  pickerTargetId = targetId;
+  const grid = document.getElementById('img-picker-grid');
+  if (!allImages.length) {
+    grid.innerHTML = '<p style="color:var(--muted);text-align:center;padding:30px;font-size:13px">No images in library yet. Go to the Images tab to upload some.</p>';
+  } else {
+    grid.innerHTML = allImages.map(img => `
+      <div class="img-pick-item" onclick="selectImage('${img.path}')">
+        <img src="/${img.path}" alt="">
+        <p>${img.path}</p>
+      </div>`).join('');
+  }
+  document.getElementById('img-picker-modal').classList.add('open');
+}
+function selectImage(path) {
+  if (pickerTargetId) document.getElementById(pickerTargetId).value = path;
+  closeModal('img-picker-modal');
+  showToast('Image selected!', 'success');
+}
+
+// ---- SETTINGS ----
+// ---- LATEST POSTS ----
+async function loadPosts() {
+  const r = await fetch('/api/latest-posts');
+  postsData = await r.json(); renderPosts();
+}
+function renderPosts() {
+  const tbody = document.getElementById('posts-tbody');
+  if (!postsData.length) { tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state"><p>No posts yet.</p><button class="btn-add" onclick="openAddPost()">+ ADD FIRST POST</button></div></td></tr>`; return; }
+  const sizeLabel = { small: 'Small', wide: 'Wide', large: 'Large' };
+  tbody.innerHTML = postsData.map(p => {
+    const t = p.thumbnail ? `<img class="thumb-preview" src="${p.thumbnail}" onerror="this.style.display='none'">` : '<div class="no-thumb">NO IMG</div>';
+    return `<tr><td>${t}</td><td style="font-weight:600">${p.title}</td>
+      <td><span class="cat-badge" style="background:#1a2a1a;color:#70d4a0">${sizeLabel[p.size]||p.size}</span></td>
+      <td class="link-cell"><a href="${p.link}" target="_blank">${p.link}</a></td>
+      <td><button class="btn-sm btn-edit" onclick="editPost('${p.id}')">EDIT</button>
+      <button class="btn-sm btn-delete" onclick="deletePost('${p.id}')">DELETE</button></td></tr>`;
+  }).join('');
+}
+function openAddPost() {
+  document.getElementById('post-modal-title').textContent = 'ADD LATEST POST';
+  ['wp-id','wp-title','wp-subtitle1','wp-subtitle2','wp-link','wp-thumbnail'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('wp-size').value = 'small';
+  document.getElementById('post-modal').classList.add('open');
+}
+function editPost(id) {
+  const p = postsData.find(x => x.id === id); if (!p) return;
+  document.getElementById('post-modal-title').textContent = 'EDIT POST';
+  document.getElementById('wp-id').value = p.id;
+  document.getElementById('wp-title').value = p.title;
+  document.getElementById('wp-subtitle1').value = p.subtitle1||'';
+  document.getElementById('wp-subtitle2').value = p.subtitle2||'';
+  document.getElementById('wp-link').value = p.link;
+  document.getElementById('wp-thumbnail').value = p.thumbnail||'';
+  document.getElementById('wp-size').value = p.size||'small';
+  document.getElementById('post-modal').classList.add('open');
+}
+function autoPostThumb() {
+  const link = document.getElementById('wp-link').value;
+  const m = link.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]+)/);
+  if (m) document.getElementById('wp-thumbnail').value = `https://img.youtube.com/vi/${m[1]}/maxresdefault.jpg`;
+}
+async function savePost() {
+  const id = document.getElementById('wp-id').value;
+  const body = { title: document.getElementById('wp-title').value.trim(), subtitle1: document.getElementById('wp-subtitle1').value.trim(), subtitle2: document.getElementById('wp-subtitle2').value.trim(), link: document.getElementById('wp-link').value.trim(), thumbnail: document.getElementById('wp-thumbnail').value.trim(), size: document.getElementById('wp-size').value };
+  if (!body.title || !body.link) return showToast('Title and Link required','error');
+  const r = await fetch(id ? `/api/admin/latest-posts/${id}` : '/api/admin/latest-posts', { method: id ? 'PUT' : 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+  const d = await r.json();
+  if (d.success) { closeModal('post-modal'); showToast(id ? 'Post updated!' : 'Post added!','success'); loadPosts(); }
+  else showToast(d.error||'Error','error');
+}
+async function deletePost(id) {
+  if (!confirm('Remove this post from the home page?')) return;
+  const r = await fetch(`/api/admin/latest-posts/${id}`,{method:'DELETE'});
+  const d = await r.json();
+  if (d.success) { showToast('Removed','success'); loadPosts(); }
+}
+
+// ---- COUNTERS ----
+async function loadCounters() {
+  const r = await fetch('/api/counters');
+  const c = await r.json();
+  document.getElementById('c-completed').value = c.completedProjects || '';
+  document.getElementById('c-happy').value = c.happyClients || '';
+  document.getElementById('c-business').value = c.businessClients || '';
+  document.getElementById('c-individual').value = c.individualClients || '';
+}
+async function saveCounters() {
+  const body = {
+    completedProjects: parseInt(document.getElementById('c-completed').value)||0,
+    happyClients: parseInt(document.getElementById('c-happy').value)||0,
+    businessClients: parseInt(document.getElementById('c-business').value)||0,
+    individualClients: parseInt(document.getElementById('c-individual').value)||0
+  };
+  const r = await fetch('/api/admin/counters', { method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) });
+  const d = await r.json();
+  if (d.success) showToast('Counters updated! Refresh the website to see changes.','success');
+  else showToast('Error saving counters','error');
+}
+
+// ---- SETTINGS / PASSWORD ----
+async function changePassword() {
+  const current = document.getElementById('s-current').value;
+  const newP = document.getElementById('s-new').value;
+  const conf = document.getElementById('s-confirm').value;
+  if (!current || !newP || !conf) return showToast('All fields required','error');
+  if (newP !== conf) return showToast('New passwords do not match','error');
+  if (newP.length < 6) return showToast('Min 6 characters','error');
+  const r = await fetch('/api/admin/change-password', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({currentPassword:current,newPassword:newP}) });
+  const d = await r.json();
+  if (d.success) { showToast('Password updated!','success'); ['s-current','s-new','s-confirm'].forEach(id => document.getElementById(id).value=''); }
+  else showToast(d.error||'Error','error');
+}
+
+// ---- UTILS ----
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); }));
+function showToast(msg, type='success') {
+  const t = document.getElementById('toast');
+  t.textContent = (type==='success'?'✓ ':'✗ ') + msg;
+  t.className = 'toast ' + type + ' show';
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+async function logout() { await fetch('/api/admin/logout'); window.location.href = '/admin/login'; }
+
+checkAuth().then(() => { loadPortfolio(); loadImages(); });
+</script>
+</body>
+</html>

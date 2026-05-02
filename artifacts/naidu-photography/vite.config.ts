@@ -2,6 +2,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
+import { readFileSync } from "fs";
 import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
 
 const rawPort = process.env.PORT;
@@ -26,12 +27,34 @@ if (!basePath) {
   );
 }
 
+// Plugin to serve admin HTML pages at /admin and /admin/login
+const adminPagesPlugin = {
+  name: "admin-pages",
+  configureServer(server: import("vite").ViteDevServer) {
+    server.middlewares.use((req, res, next) => {
+      const url = req.url?.split("?")[0];
+      if (url === "/admin" || url === "/admin/") {
+        res.setHeader("Content-Type", "text/html");
+        res.end(readFileSync(path.resolve(import.meta.dirname, "public/admin/index.html")));
+        return;
+      }
+      if (url === "/admin/login" || url === "/admin/login.html") {
+        res.setHeader("Content-Type", "text/html");
+        res.end(readFileSync(path.resolve(import.meta.dirname, "public/admin/login.html")));
+        return;
+      }
+      next();
+    });
+  },
+};
+
 export default defineConfig({
   base: basePath,
   plugins: [
     react(),
     tailwindcss(),
     runtimeErrorOverlay(),
+    adminPagesPlugin,
     ...(process.env.NODE_ENV !== "production" &&
     process.env.REPL_ID !== undefined
       ? [
