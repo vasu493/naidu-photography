@@ -1,0 +1,490 @@
+{
+  "portfolio": [
+    {
+      "id": "b1",
+      "category": "birthday",
+      "title": "Lasya Sri BIRTHDAY",
+      "link": "https://www.youtube.com/watch?v=2OHaZLwBiak",
+      "thumbnail": "img/portfolio/bday/bday-1.jpg",
+      "order": 1
+    },
+    {
+      "id": "b2",
+      "category": "birthday",
+      "title": "AYANSH BIRTHDAY",
+      "link": "https://www.youtube.com/watch?v=3xOrP779Pb0",
+      "thumbnail": "img/portfolio/bday/bday-2.jpg",
+      "order": 2
+    },
+    {
+      "id": "b3",
+      "category": "birthday",
+      "title": "RISHI VARDHAN BIRTHDAY",
+      "link": "https://www.youtube.com/watch?v=Jay9AdhslGA",
+      "thumbnail": "img/portfolio/bday/bday-3.jpg",
+      "order": 3
+    },
+    {
+      "id": "b4",
+      "category": "birthday",
+      "title": "GEETHANSH BIRTHDAY",
+      "link": "https://www.youtube.com/watch?v=YR7FD2Hc35U",
+      "thumbnail": "img/portfolio/bday/bday-4.jpg",
+      "order": 4
+    },
+    {
+      "id": "b5",
+      "category": "birthday",
+      "title": "SURYA SHREYAN'S BIRTHDAY",
+      "link": "https://www.youtube.com/watch?v=IfQZ1H5K_lY",
+      "thumbnail": "img/portfolio/bday/bday-5.jpg",
+      "order": 5
+    },
+    {
+      "id": "pw1",
+      "category": "pre-wedding",
+      "title": "KUMAR + ANJALI Pre-Wedding",
+      "link": "https://www.youtube.com/watch?v=77sQnhFcJQY",
+      "thumbnail": "img/portfolio/prewedding/prewedding-2.jpg",
+      "order": 1
+    },
+    {
+      "id": "pw2",
+      "category": "pre-wedding",
+      "title": "SURESH + BHAVYA Pre-Wedding",
+      "link": "https://www.youtube.com/watch?v=v8NCfw9cMvI",
+      "thumbnail": "img/portfolio/prewedding/prewedding-1.jpg",
+      "order": 2
+    },
+    {
+      "id": "pw3",
+      "category": "pre-wedding",
+      "title": "MADHU + LIKITHA PRE-WEDDING",
+      "link": "https://www.youtube.com/watch?v=cRegqpALkTs",
+      "thumbnail": "img/portfolio/prewedding/prewedding-3.jpg",
+      "order": 3
+    },
+    {
+      "id": "pw4",
+      "category": "pre-wedding",
+      "title": "SRINU + JYOTHI PRE-WEDDING",
+      "link": "https://www.youtube.com/watch?v=zrWxDM6AaRU&t=186s",
+      "thumbnail": "img/portfolio/prewedding/prewedding-4.jpg",
+      "order": 4
+    },
+    {
+      "id": "pw5",
+      "category": "pre-wedding",
+      "title": "NANI + NEELIMA",
+      "link": "https://www.youtube.com/watch?v=tWtvbJJIHsY",
+      "thumbnail": "img/portfolio/prewedding/prewedding-5.jpg",
+      "order": 5
+    },
+    {
+      "id": "pw6",
+      "category": "pre-wedding",
+      "title": "KUMAR + JYOSHNA",
+      "link": "https://www.youtube.com/watch?v=24p1PMoW5zs",
+      "thumbnail": "img/portfolio/prewedding/prewedding-6.jpg",
+      "order": 6
+    },
+    {
+      "id": "h1",
+      "category": "haldi",
+      "title": "KUMAR + JYOSHNA HALDI",
+      "link": "https://www.youtube.com/watch?v=Ak-9GUUvaA0",
+      "thumbnail": "img/portfolio/haldi/haldi-1.png",
+      "order": 1
+    },
+    {
+      "id": "h2",
+      "category": "haldi",
+      "title": "SRINU HALDI CEREMONY",
+      "link": "https://www.youtube.com/watch?v=jFu9Rhz0XDs&t=88s",
+      "thumbnail": "img/portfolio/haldi/haldi-2.jpg",
+      "order": 2
+    },
+    {
+      "id": "h3",
+      "category": "haldi",
+      "title": "HALDI VIBES",
+      "link": "https://www.youtube.com/watch?v=Z4ja1oKhx6k&t=71s",
+      "thumbnail": "img/portfolio/haldi/haldi-3.jpg",
+      "order": 3
+    },
+    {
+      "id": "h4",
+      "category": "haldi",
+      "title": "CAPTURE OF SMILES",
+      "link": "https://www.youtube.com/watch?v=JW4QPDG4IyU",
+      "thumbnail": "img/portfolio/haldi/haldi-4.jpg",
+      "order": 4
+    },
+    {
+      "id": "hs1",
+      "category": "half-saree",
+      "title": "PALLAVI's HALF-SAREE",
+      "link": "https://www.youtube.com/watch?v=pWh_-LuVzXc",
+      "thumbnail": "img/portfolio/halfsaree/halfsaree-1.jpg",
+      "order": 1
+    },
+    {
+      "id": "hs2",
+      "category": "half-saree",
+      "title": "JAHNAVI's HALF SAREE",
+      "link": "https://www.youtube.com/watch?v=9drRMopl3YY",
+      "thumbnail": "img/portfolio/halfsaree/halfsaree-2.jpg",
+      "order": 2
+    },
+    {
+      "id": "hs3",
+      "category": "half-saree",
+      "title": "BHAVANA's HALF-SAREE",
+      "link": "https://www.youtube.com/watch?v=VW569AMvfaI",
+      "thumbnail": "img/portfolio/halfsaree/halfsaree-3.jpg",
+      "order": 3
+    },
+    {
+      "id": "hs4",
+      "category": "half-saree",
+      "title": "AMMU's HALF-SAREE",
+      "link": "https://www.youtube.com/watch?v=vC6cM_Rx6_0",
+      "thumbnail": "img/portfolio/halfsaree/halfsaree-4.jpg",
+      "order": 4
+    },
+    {
+      "id": "r1",
+      "category": "shorts-reels",
+      "title": "KUMAR + ANJALI's Reel",
+      "link": "https://www.instagram.com/p/DG0TNGWB-7g/",
+      "thumbnail": "img/portfolio/reels/reel-1.jpg",
+      "order": 1
+    },
+    {
+      "id": "r2",
+      "category": "shorts-reels",
+      "title": "SRINU + SRAVANI 3D LYRICAL REEL",
+      "link": "https://www.instagram.com/p/DITAfXAJHlp/",
+      "thumbnail": "img/portfolio/reels/reel-2.jpg",
+      "order": 2
+    },
+    {
+      "id": "r3",
+      "category": "shorts-reels",
+      "title": "BRIDE HALDI REEL",
+      "link": "https://www.instagram.com/p/DIUuBcpzdsg/",
+      "thumbnail": "img/portfolio/reels/reel-3.jpg",
+      "order": 3
+    },
+    {
+      "id": "r4",
+      "category": "shorts-reels",
+      "title": "HALDI VIBES - Happy Family",
+      "link": "https://www.instagram.com/p/DGHn_Bqow0x/",
+      "thumbnail": "img/portfolio/reels/reel-4.jpg",
+      "order": 4
+    },
+    {
+      "id": "r5",
+      "category": "shorts-reels",
+      "title": "WEDDING TEASER",
+      "link": "https://www.instagram.com/p/DCAqh-AhRp1/",
+      "thumbnail": "img/portfolio/reels/reel-5.jpg",
+      "order": 5
+    },
+    {
+      "id": "r6",
+      "category": "shorts-reels",
+      "title": "SUNSET - Love mood",
+      "link": "https://www.instagram.com/p/DCAnfjLBEuc/",
+      "thumbnail": "img/portfolio/reels/reel-6.jpg",
+      "order": 6
+    },
+    {
+      "id": "r7",
+      "category": "shorts-reels",
+      "title": "PRE-WEDDING TEASER",
+      "link": "https://www.instagram.com/p/DB1kjK2MUT1/",
+      "thumbnail": "img/portfolio/reels/reel-7.jpg",
+      "order": 7
+    },
+    {
+      "id": "r8",
+      "category": "shorts-reels",
+      "title": "VINTAGE PRE-WEDDING TEASER",
+      "link": "https://www.instagram.com/p/C6AR9dMynNk/",
+      "thumbnail": "img/portfolio/reels/reel-8.jpg",
+      "order": 8
+    },
+    {
+      "id": "r9",
+      "category": "shorts-reels",
+      "title": "TEAM BRIDE HALDI",
+      "link": "https://www.instagram.com/naiduphotography1/",
+      "thumbnail": "img/portfolio/reels/reel-9.jpg",
+      "order": 9
+    },
+    {
+      "id": "r10",
+      "category": "shorts-reels",
+      "title": "TEAM GROOM HALDI",
+      "link": "https://www.instagram.com/p/C4iU-XFp241/",
+      "thumbnail": "img/portfolio/reels/reel-10.jpg",
+      "order": 10
+    },
+    {
+      "id": "r11",
+      "category": "shorts-reels",
+      "title": "BEAUTY OF KONDAKARLA LAKE",
+      "link": "https://www.instagram.com/p/C3BAOxlvlSG/",
+      "thumbnail": "img/portfolio/reels/reel-11.jpg",
+      "order": 11
+    },
+    {
+      "id": "r12",
+      "category": "shorts-reels",
+      "title": "CAPTURE OF SMILES",
+      "link": "https://www.instagram.com/p/DGdZz_IS_Yu/",
+      "thumbnail": "img/portfolio/reels/reel-12.jpg",
+      "order": 12
+    }
+  ],
+  "services": [
+    {
+      "id": "s1",
+      "title": "SCRIPTWRITING and SHOOTING",
+      "description": "We offer end-to-end services including professional script writing and high-quality shooting to bring your vision to life.",
+      "icon": "img/icons/si-2.png",
+      "order": 1
+    },
+    {
+      "id": "s2",
+      "title": "MOTION GRAPHICS & DESIGNING",
+      "description": "We create eye-catching motion graphics and designs. Bringing your ideas to life with movement and style.",
+      "icon": "img/icons/si-1.png",
+      "order": 2
+    },
+    {
+      "id": "s3",
+      "title": "VIDEO & PHOTO EDITING",
+      "description": "We bring your moments to life with professional video and photo editing. Clean cuts, vibrant colors, and stories that stand out.",
+      "icon": "img/icons/si-2.png",
+      "order": 3
+    },
+    {
+      "id": "s4",
+      "title": "COLOUR GRADING and MIXING",
+      "description": "We bring your visuals to life with professional color grading and mixing. From photos to videos, every frame gets the perfect tone and mood.",
+      "icon": "img/icons/si-3.png",
+      "order": 4
+    },
+    {
+      "id": "s5",
+      "title": "LIVE STREAMING & LED WALL",
+      "description": "We offer high-quality Live Streaming services to broadcast your events in real-time. Our LED Wall setups bring vibrant, large-screen visuals to elevate your event experience.",
+      "icon": "img/icons/si-4.png",
+      "order": 5
+    },
+    {
+      "id": "s6",
+      "title": "OUR SPECIAL SERVICES",
+      "description": "Capturing events like weddings, birthdays, and corporate functions with creative angles and professional quality. We also offer portrait sessions, promotional content, editing, and post-production to deliver polished visual memories.",
+      "icon": "img/icons/si-4.png",
+      "order": 6
+    }
+  ],
+  "team": [
+    {
+      "id": "t1",
+      "name": "D M NAIDU",
+      "role": "DIRECTOR & DESIGNER",
+      "photo": "img/team/team-1.jpg",
+      "instagram": "https://www.instagram.com/naiduphotography1/",
+      "facebook": "https://www.instagram.com/naiduphotography1/",
+      "youtube": "https://www.youtube.com/@Naiduphotography",
+      "order": 1
+    },
+    {
+      "id": "t2",
+      "name": "BUJJI PRASAD",
+      "role": "CINEMATOGRAPHER & EDITOR",
+      "photo": "img/team/team-2.jpg",
+      "instagram": "https://www.instagram.com/bujjiprasad008/",
+      "facebook": "https://www.instagram.com/bujjiprasad008/",
+      "youtube": "",
+      "order": 2
+    },
+    {
+      "id": "t3",
+      "name": "RAJU PIXELS",
+      "role": "PHOTOGRAPHER & EDITOR",
+      "photo": "img/team/team-3.jpg",
+      "instagram": "https://www.instagram.com/raju_pixels2805/",
+      "facebook": "https://www.instagram.com/raju_pixels2805/",
+      "youtube": "",
+      "order": 3
+    },
+    {
+      "id": "t4",
+      "name": "VASU NANDAVARAPU",
+      "role": "DEVELOPER",
+      "photo": "img/team/team-4.jpg",
+      "instagram": "https://www.instagram.com/vasu_nandavarapu/",
+      "facebook": "https://www.instagram.com/vasu_nandavarapu/",
+      "youtube": "",
+      "order": 4
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rv1",
+      "name": "Divya Reddy",
+      "role": "Bride",
+      "review": "Naidu Photography tho maa wedding shoot chesinappudu, prati frame lo prema kanipistundi. Super output!",
+      "photo": "img/testimonial/ta-1.jpg",
+      "order": 1
+    },
+    {
+      "id": "rv2",
+      "name": "Ramesh Babu",
+      "role": "Businessman",
+      "review": "Maa family function lo coverage chala baagundi. Photos chustunte andaru happy ga feel ayyaru. Thank you Naidu garu!",
+      "photo": "img/testimonial/ta-2.jpg",
+      "order": 2
+    },
+    {
+      "id": "rv3",
+      "name": "Sandhya Latha",
+      "role": "Software Engineer",
+      "review": "Photo quality and lighting are top-notch. Editing is very cinematic. Definitely recommending to all friends.",
+      "photo": "img/testimonial/ta-3.jpg",
+      "order": 3
+    },
+    {
+      "id": "rv4",
+      "name": "Srinivas Chintu",
+      "role": "Groom",
+      "review": "Naidu Photography tho pre-wedding shoot cheyyadam oka best decision. Locations, angles, editing – andaram chala happy.",
+      "photo": "img/testimonial/ta-4.jpg",
+      "order": 4
+    },
+    {
+      "id": "rv5",
+      "name": "Sujatha Kiran",
+      "role": "Homemaker",
+      "review": "Naidu Photography vallu maa baby first birthday ki tiisina photos chustunte prati okkaruu wow antunnaru. Chala creative ga unnai.",
+      "photo": "img/testimonial/ta-5.jpg",
+      "order": 5
+    },
+    {
+      "id": "rv6",
+      "name": "Anusha Teja",
+      "role": "Student",
+      "review": "Maa engagement shoot chala natural ga capture chesaru. No forced poses, just beautiful memories.",
+      "photo": "img/testimonial/ta-6.jpg",
+      "order": 6
+    },
+    {
+      "id": "rv7",
+      "name": "Mahesh Yadav",
+      "role": "Event Planner",
+      "review": "Chala dedication tho pani chestaru. Drone shots kuda include chesi chala cinematic visuals iccharu.",
+      "photo": "img/testimonial/ta-7.jpg",
+      "order": 7
+    },
+    {
+      "id": "rv8",
+      "name": "Rohini Charan",
+      "role": "Teacher",
+      "review": "Pre-birthday shoot ki chesina creative concepts superb. Thank you Naidu Photography for the great effort!",
+      "photo": "img/testimonial/ta-8.jpg",
+      "order": 8
+    },
+    {
+      "id": "rv9",
+      "name": "Rajesh Kalyan",
+      "role": "Photographer",
+      "review": "Naidu Photography team is very friendly and passionate. Valatho work cheyatam chala smooth and stress-free.",
+      "photo": "img/testimonial/ta-9.jpg",
+      "order": 9
+    }
+  ],
+  "latestPosts": [
+    {
+      "id": "wp1",
+      "title": "Village Aerial view",
+      "subtitle1": "gokivada",
+      "subtitle2": "visakhapatnam",
+      "link": "https://www.youtube.com/watch?v=EAuy8OYW034",
+      "thumbnail": "img/work/work-1.jpg",
+      "size": "wide",
+      "order": 1
+    },
+    {
+      "id": "wp2",
+      "title": "Capture of Smiles",
+      "subtitle1": "Half-Saree",
+      "subtitle2": "visakhapatnam",
+      "link": "https://www.youtube.com/watch?v=JQIewmihrHo",
+      "thumbnail": "img/work/work-2.jpg",
+      "size": "small",
+      "order": 2
+    },
+    {
+      "id": "wp3",
+      "title": "Cover Song",
+      "subtitle1": "PRE Half-Saree",
+      "subtitle2": "visakhapatnam",
+      "link": "https://www.youtube.com/watch?v=VW569AMvfaI",
+      "thumbnail": "img/work/work-3.jpg",
+      "size": "small",
+      "order": 3
+    },
+    {
+      "id": "wp4",
+      "title": "KUMAR + ANJALI Pre-Wedding",
+      "subtitle1": "Visakhapatnam",
+      "subtitle2": "By Naidu Photography",
+      "link": "https://www.youtube.com/watch?v=77sQnhFcJQY",
+      "thumbnail": "img/work/work-4.jpg",
+      "size": "large",
+      "order": 4
+    },
+    {
+      "id": "wp5",
+      "title": "SRINU + JYOTHI Pre-Wedding",
+      "subtitle1": "By Naidu Photography",
+      "subtitle2": "",
+      "link": "https://www.youtube.com/watch?v=zrWxDM6AaRU&t=192s",
+      "thumbnail": "img/work/work-5.jpg",
+      "size": "small",
+      "order": 5
+    },
+    {
+      "id": "wp6",
+      "title": "LASYA SRI BIRTHDAY",
+      "subtitle1": "By Naidu Photography",
+      "subtitle2": "",
+      "link": "https://www.youtube.com/watch?v=2OHaZLwBiak&t=1s",
+      "thumbnail": "img/work/work-6.jpg",
+      "size": "small",
+      "order": 6
+    },
+    {
+      "id": "wp7",
+      "title": "KUMAR + JYOSHNA HALDI Vibes",
+      "subtitle1": "By Naidu Photography",
+      "subtitle2": "",
+      "link": "https://www.youtube.com/watch?v=Ak-9GUUvaA0&t=9s",
+      "thumbnail": "img/work/work-7.jpg",
+      "size": "small",
+      "order": 7
+    }
+  ],
+  "counters": {
+    "completedProjects": 2000,
+    "happyClients": 2318,
+    "businessClients": 128,
+    "individualClients": 2132
+  }
+}
