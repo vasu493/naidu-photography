@@ -73,8 +73,14 @@ export function useContent() {
 
   useEffect(() => {
     if (cachedContent) return;
-    fetch("/content.json")
-      .then((r) => r.json())
+    // Try API first (returns dynamic content from Netlify Blobs),
+    // then fall back to static content.json
+    fetch("/api/content")
+      .then((r) => {
+        if (!r.ok) throw new Error("API not available");
+        return r.json();
+      })
+      .catch(() => fetch("/content.json").then((r) => r.json()))
       .then((data: SiteContent) => {
         cachedContent = data;
         setContent(data);
