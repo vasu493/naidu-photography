@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useContent, PORTFOLIO_CATEGORIES } from "@/lib/content";
 import { ExternalLink } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import PageTransition from "@/components/PageTransition";
 
 export default function Portfolio() {
   const { content, loading } = useContent();
@@ -11,24 +13,10 @@ export default function Portfolio() {
   ) ?? [];
 
   return (
-    <div>
-      {/* Page Header */}
-      <div
-        className="relative h-56 md:h-72 flex items-end pb-10 bg-cover bg-center"
-        style={{ backgroundImage: "url('/img/breadcrumb-bg.jpg')" }}
-        data-testid="section-breadcrumb"
-      >
-        <div className="absolute inset-0 bg-black/70" />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 w-full">
-          <p className="text-yellow-400 text-xs tracking-[0.3em] uppercase font-semibold mb-2">Our Work</p>
-          <h1 className="font-serif text-4xl md:text-5xl font-bold text-white" style={{ fontFamily: "'Playfair Display', serif" }}>
-            Portfolio
-          </h1>
-        </div>
-      </div>
-
+    <PageTransition>
+      <div className="overflow-hidden">
       {/* Filter + Grid */}
-      <section className="py-16 bg-zinc-950 min-h-screen" data-testid="section-portfolio">
+      <section className="pt-36 pb-16 bg-zinc-950 min-h-screen" data-testid="section-portfolio">
         <div className="max-w-7xl mx-auto px-6">
           {/* Category Filter */}
           <div className="flex flex-wrap gap-2 mb-12" data-testid="portfolio-filters">
@@ -60,9 +48,15 @@ export default function Portfolio() {
               <p className="text-sm tracking-widest uppercase">No items in this category</p>
             </div>
           ) : (
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
-              {filtered.map((item) => (
-                <a
+            <motion.div layout className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
+              <AnimatePresence>
+              {filtered.map((item, i) => (
+                <motion.a
+                  layout
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.8 }}
+                  transition={{ duration: 0.4, delay: i * 0.05 }}
                   key={item.id}
                   href={item.link}
                   target="_blank"
@@ -89,12 +83,14 @@ export default function Portfolio() {
                       <ExternalLink className="w-3.5 h-3.5 text-black" />
                     </div>
                   </div>
-                </a>
+                </motion.a>
               ))}
-            </div>
+              </AnimatePresence>
+            </motion.div>
           )}
         </div>
       </section>
-    </div>
+      </div>
+    </PageTransition>
   );
 }

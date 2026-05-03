@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { FaInstagram, FaYoutube, FaFacebook, FaWhatsapp } from "react-icons/fa";
 
 export default function Footer() {
   return (
@@ -60,10 +61,19 @@ export default function Footer() {
                 </a>
               </li>
             </ul>
-            <div className="flex gap-4 mt-5">
-              <a href="https://www.facebook.com/naiduphotography1" target="_blank" rel="noopener noreferrer" data-testid="footer-facebook" className="text-white/40 hover:text-yellow-400 transition-colors text-xs tracking-wide uppercase">FB</a>
-              <a href="https://www.instagram.com/naiduphotography1/" target="_blank" rel="noopener noreferrer" data-testid="footer-instagram" className="text-white/40 hover:text-yellow-400 transition-colors text-xs tracking-wide uppercase">IG</a>
-              <a href="https://www.youtube.com/@Naiduphotography" target="_blank" rel="noopener noreferrer" data-testid="footer-youtube" className="text-white/40 hover:text-yellow-400 transition-colors text-xs tracking-wide uppercase">YT</a>
+            <div className="flex gap-5 mt-5">
+              <a href="https://www.instagram.com/naiduphotography1/" target="_blank" rel="noopener noreferrer" data-testid="footer-instagram" className="text-white/40 hover:text-yellow-400 transition-colors" aria-label="Instagram">
+                <FaInstagram className="w-5 h-5" />
+              </a>
+              <a href="https://www.youtube.com/@Naiduphotography" target="_blank" rel="noopener noreferrer" data-testid="footer-youtube" className="text-white/40 hover:text-yellow-400 transition-colors" aria-label="YouTube">
+                <FaYoutube className="w-5 h-5" />
+              </a>
+              <a href="https://www.facebook.com/naiduphotography1" target="_blank" rel="noopener noreferrer" data-testid="footer-facebook" className="text-white/40 hover:text-yellow-400 transition-colors" aria-label="Facebook">
+                <FaFacebook className="w-5 h-5" />
+              </a>
+              <a href="https://wa.me/919999999999" target="_blank" rel="noopener noreferrer" data-testid="footer-whatsapp" className="text-white/40 hover:text-yellow-400 transition-colors" aria-label="WhatsApp">
+                <FaWhatsapp className="w-5 h-5" />
+              </a>
             </div>
           </div>
         </div>

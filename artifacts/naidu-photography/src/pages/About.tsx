@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { useContent } from "@/lib/content";
 import AnimatedCounter from "@/components/AnimatedCounter";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { motion } from "framer-motion";
+import PageTransition from "@/components/PageTransition";
 
 export default function About() {
   const { content, loading } = useContent();
@@ -16,25 +18,17 @@ export default function About() {
   }, [content?.reviews.length]);
 
   return (
-    <div>
-      {/* Breadcrumb / Page Header */}
-      <div
-        className="relative h-56 md:h-72 flex items-end pb-10 bg-cover bg-center"
-        style={{ backgroundImage: "url('/img/breadcrumb-bg.jpg')" }}
-        data-testid="section-breadcrumb"
-      >
-        <div className="absolute inset-0 bg-black/70" />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 w-full">
-          <p className="text-yellow-400 text-xs tracking-[0.3em] uppercase font-semibold mb-2">About Us</p>
-          <h1 className="font-serif text-4xl md:text-5xl font-bold text-white" style={{ fontFamily: "'Playfair Display', serif" }}>
-            Who We Are
-          </h1>
-        </div>
-      </div>
-
+    <PageTransition>
+      <div className="overflow-hidden">
       {/* About Section */}
-      <section className="py-24 bg-zinc-950" data-testid="section-about">
-        <div className="max-w-7xl mx-auto px-6">
+      <section className="pt-36 pb-24 bg-zinc-950" data-testid="section-about">
+        <motion.div 
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8 }}
+          className="max-w-7xl mx-auto px-6"
+        >
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="grid grid-cols-2 gap-3">
               <div
@@ -77,7 +71,7 @@ export default function About() {
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
       </section>
 
       {/* Testimonials */}
@@ -87,7 +81,13 @@ export default function About() {
         data-testid="section-testimonials"
       >
         <div className="absolute inset-0 bg-black/85" />
-        <div className="relative z-10 max-w-4xl mx-auto px-6">
+        <motion.div 
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8 }}
+          className="relative z-10 max-w-4xl mx-auto px-6"
+        >
           <div className="text-center mb-14">
             <p className="text-yellow-400 text-xs tracking-[0.3em] uppercase font-semibold mb-3">Loved by Clients</p>
             <h2 className="font-serif text-4xl font-bold text-white" style={{ fontFamily: "'Playfair Display', serif" }}>
@@ -140,12 +140,18 @@ export default function About() {
               </div>
             </div>
           )}
-        </div>
+        </motion.div>
       </section>
 
       {/* Stats Section */}
       <section className="py-20 bg-yellow-400" data-testid="section-stats">
-        <div className="max-w-7xl mx-auto px-6">
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8 }}
+          className="max-w-7xl mx-auto px-6"
+        >
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
             {content && [
               { label: "Completed Projects", value: content.counters.completedProjects },
@@ -161,7 +167,7 @@ export default function About() {
               </div>
             ))}
           </div>
-        </div>
+        </motion.div>
       </section>
 
       {/* Team Section */}
@@ -171,7 +177,13 @@ export default function About() {
         data-testid="section-team"
       >
         <div className="absolute inset-0 bg-black/85" />
-        <div className="relative z-10 max-w-7xl mx-auto px-6">
+        <motion.div 
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8 }}
+          className="relative z-10 max-w-7xl mx-auto px-6"
+        >
           <div className="text-center mb-14">
             <p className="text-yellow-400 text-xs tracking-[0.3em] uppercase font-semibold mb-3">Nice to Meet</p>
             <h2 className="font-serif text-4xl font-bold text-white" style={{ fontFamily: "'Playfair Display', serif" }}>
@@ -186,8 +198,12 @@ export default function About() {
             </div>
           ) : (
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {content?.team.map((member) => (
-                <div
+              {content?.team.map((member, i) => (
+                <motion.div
+                  initial={{ opacity: 0, y: 40, rotateY: 15 }}
+                  whileInView={{ opacity: 1, y: 0, rotateY: 0 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ duration: 0.6, delay: i * 0.15 }}
                   key={member.id}
                   data-testid={`card-team-${member.id}`}
                   className="group relative overflow-hidden"
@@ -209,12 +225,13 @@ export default function About() {
                       )}
                     </div>
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
           )}
-        </div>
+        </motion.div>
       </section>
-    </div>
+      </div>
+    </PageTransition>
   );
 }

@@ -3,11 +3,32 @@ import { Link } from "wouter";
 import { useContent } from "@/lib/content";
 import AnimatedCounter from "@/components/AnimatedCounter";
 import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
+import { motion } from "framer-motion";
+import PageTransition from "@/components/PageTransition";
 
 export default function Home() {
   const { content, loading } = useContent();
   const [reviewIndex, setReviewIndex] = useState(0);
+  const [currentImage, setCurrentImage] = useState(0);
   const heroRef = useRef<HTMLDivElement>(null);
+
+  const heroImages = [
+    '/img/hero/hero-reception.png',
+    '/img/hero/hero-corporate.png',
+    '/img/hero/hero-haldi.png',
+    '/img/hero/hero-drone-event.png',
+    '/img/hero/hero-camera-event.png',
+    '/img/hero/hero-prewedding.png',
+    '/img/hero/hero-sangeet.png',
+    '/img/hero/hero-mandap.png'
+  ];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImage((prev) => (prev + 1) % heroImages.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
 
   useEffect(() => {
     if (!content?.reviews.length) return;
@@ -18,17 +39,23 @@ export default function Home() {
   }, [content?.reviews.length]);
 
   return (
-    <div>
+    <PageTransition>
+      <div className="bg-black min-h-screen overflow-clip">
       {/* Hero Section */}
       <section
         ref={heroRef}
         className="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden"
         data-testid="section-hero"
       >
-        <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: "url('/img/hero/hero-1.jpg')" }}
-        />
+        {heroImages.map((img, index) => (
+          <div
+            key={img}
+            className={`absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-1000 ease-in-out ${
+              index === currentImage ? "opacity-100" : "opacity-0"
+            }`}
+            style={{ backgroundImage: `url('${img}')` }}
+          />
+        ))}
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
@@ -74,52 +101,73 @@ export default function Home() {
       </section>
 
       {/* Services Section */}
-      <section className="py-24 bg-zinc-950" data-testid="section-services">
+      <section className="pt-24 pb-12 bg-zinc-950" data-testid="section-services">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid lg:grid-cols-3 gap-12">
-            <div>
-              <p className="text-yellow-400 text-xs tracking-[0.3em] uppercase font-semibold mb-3">Our Services</p>
-              <h2 className="font-serif text-4xl font-bold text-white mb-5" style={{ fontFamily: "'Playfair Display', serif" }}>
-                What We Do
-              </h2>
-              <p className="text-white/50 text-sm leading-relaxed mb-8">
-                We capture your special moments with creativity and heart. From weddings and events to portraits and product shoots, we offer a wide range of services.
-              </p>
-              <Link
-                href="/services"
-                data-testid="button-view-services"
-                className="inline-flex items-center gap-2 text-yellow-400 text-xs font-semibold tracking-[0.2em] uppercase hover:gap-4 transition-all duration-300"
-              >
-                View All Services
-                <span>→</span>
-              </Link>
-            </div>
-            <div className="lg:col-span-2 grid sm:grid-cols-2 gap-6">
-              {loading
-                ? Array(4).fill(0).map((_, i) => (
-                    <div key={i} className="h-40 bg-zinc-900 animate-pulse rounded" />
-                  ))
-                : content?.services.slice(0, 4).map((svc) => (
-                    <div
-                      key={svc.id}
-                      data-testid={`card-service-${svc.id}`}
-                      className="group p-6 border border-white/10 hover:border-yellow-400/40 transition-all duration-300 bg-zinc-900/50"
-                    >
-                      <div className="w-10 h-10 mb-4">
-                        <img src={`/${svc.icon}`} alt="" className="w-10 h-10 object-contain opacity-70 group-hover:opacity-100 transition-opacity" />
-                      </div>
-                      <h4 className="text-white text-sm font-semibold tracking-wide mb-2 leading-tight">{svc.title}</h4>
-                      <p className="text-white/40 text-xs leading-relaxed">{svc.description}</p>
+          <motion.div 
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8 }}
+            className="text-center max-w-2xl mx-auto mb-20"
+          >
+            <p className="text-yellow-400 text-xs tracking-[0.3em] uppercase font-semibold mb-3">Our Services</p>
+            <h2 className="font-serif text-4xl md:text-5xl font-bold text-white mb-6" style={{ fontFamily: "'Playfair Display', serif" }}>
+              What We Do
+            </h2>
+            <p className="text-white/50 text-sm md:text-base leading-relaxed mb-8">
+              We capture your special moments with creativity and heart. From weddings and events to portraits and product shoots, we offer a wide range of services.
+            </p>
+            <Link
+              href="/services"
+              data-testid="button-view-services"
+              className="inline-flex items-center gap-2 text-yellow-400 text-xs font-semibold tracking-[0.2em] uppercase hover:gap-4 transition-all duration-300"
+            >
+              View All Services
+              <span>→</span>
+            </Link>
+          </motion.div>
+
+          <div className="relative w-full">
+            {loading ? (
+              <div className="h-80 bg-zinc-900 animate-pulse rounded-xl" />
+            ) : (
+              content?.services.map((svc, i) => (
+                <div
+                  key={svc.id}
+                  className="sticky flex flex-col md:flex-row items-center justify-between w-full min-h-[450px] bg-[#0a0a0a] border border-white/10 rounded-2xl overflow-hidden shadow-2xl mb-48 last:mb-0 transition-all duration-300 hover:border-yellow-400/40"
+                  style={{ top: `calc(120px + ${i * 30}px)` }}
+                >
+                  <div className="w-full md:w-1/2 p-10 lg:p-16 order-2 md:order-1">
+                    <div className="w-14 h-14 mb-8 border border-yellow-400/20 p-3 rounded-full flex items-center justify-center bg-zinc-900/50">
+                      <img src={`/${svc.icon}`} alt="" className="w-full h-full object-contain opacity-80" />
                     </div>
-                  ))}
-            </div>
+                    <h3 className="font-serif text-3xl md:text-4xl font-bold text-white mb-5" style={{ fontFamily: "'Playfair Display', serif" }}>
+                      {svc.title}
+                    </h3>
+                    <p className="text-white/60 text-sm md:text-base leading-relaxed">
+                      {svc.description}
+                    </p>
+                  </div>
+                  <div 
+                    className="w-full md:w-1/2 h-64 md:h-[450px] bg-cover bg-center order-1 md:order-2 border-b md:border-b-0 md:border-l border-white/10"
+                    style={{ backgroundImage: `url('/img/services/service-${i + 1}.png')` }}
+                  />
+                </div>
+              ))
+            )}
           </div>
         </div>
       </section>
 
       {/* Latest Work Section */}
-      <section className="py-24 bg-black" data-testid="section-latest-work">
-        <div className="max-w-7xl mx-auto px-6">
+      <section className="pt-12 pb-24 bg-black" data-testid="section-latest-work">
+        <motion.div 
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8 }}
+          className="max-w-7xl mx-auto px-6"
+        >
           <div className="text-center mb-14">
             <p className="text-yellow-400 text-xs tracking-[0.3em] uppercase font-semibold mb-3">Featured Work</p>
             <h2 className="font-serif text-4xl font-bold text-white" style={{ fontFamily: "'Playfair Display', serif" }}>
@@ -130,8 +178,12 @@ export default function Home() {
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 h-96 bg-zinc-900 animate-pulse rounded" />
           ) : (
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
-              {content?.latestPosts.map((post) => (
-                <a
+              {content?.latestPosts.map((post, i) => (
+                <motion.a
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ duration: 0.6, delay: i * 0.1 }}
                   key={post.id}
                   href={post.link}
                   target="_blank"
@@ -160,7 +212,7 @@ export default function Home() {
                   <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     <ExternalLink className="w-4 h-4 text-yellow-400" />
                   </div>
-                </a>
+                </motion.a>
               ))}
             </div>
           )}
@@ -173,12 +225,18 @@ export default function Home() {
               View Full Portfolio
             </Link>
           </div>
-        </div>
+        </motion.div>
       </section>
 
       {/* Stats Section */}
       <section className="py-20 bg-yellow-400" data-testid="section-stats">
-        <div className="max-w-7xl mx-auto px-6">
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8 }}
+          className="max-w-7xl mx-auto px-6"
+        >
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
             {content && [
               { label: "Completed Projects", value: content.counters.completedProjects },
@@ -194,7 +252,7 @@ export default function Home() {
               </div>
             ))}
           </div>
-        </div>
+        </motion.div>
       </section>
 
       {/* Testimonials Section */}
@@ -204,7 +262,13 @@ export default function Home() {
         data-testid="section-testimonials"
       >
         <div className="absolute inset-0 bg-black/85" />
-        <div className="relative z-10 max-w-4xl mx-auto px-6">
+        <motion.div 
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8 }}
+          className="relative z-10 max-w-4xl mx-auto px-6"
+        >
           <div className="text-center mb-14">
             <p className="text-yellow-400 text-xs tracking-[0.3em] uppercase font-semibold mb-3">Loved by Clients</p>
             <h2 className="font-serif text-4xl font-bold text-white" style={{ fontFamily: "'Playfair Display', serif" }}>
@@ -257,7 +321,7 @@ export default function Home() {
               </div>
             </div>
           )}
-        </div>
+        </motion.div>
       </section>
 
       {/* CTA Section */}
@@ -267,7 +331,13 @@ export default function Home() {
         data-testid="section-cta"
       >
         <div className="absolute inset-0 bg-black/80" />
-        <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.9 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8 }}
+          className="relative z-10 max-w-4xl mx-auto px-6 text-center"
+        >
           <p className="text-yellow-400 text-xs tracking-[0.3em] uppercase font-semibold mb-3">Ready to Work Together?</p>
           <h2 className="font-serif text-4xl md:text-5xl font-bold text-white mb-6" style={{ fontFamily: "'Playfair Display', serif" }}>
             Let's Create Something Beautiful
@@ -282,8 +352,9 @@ export default function Home() {
           >
             Get in Touch
           </Link>
-        </div>
+        </motion.div>
       </section>
-    </div>
+      </div>
+    </PageTransition>
   );
 }

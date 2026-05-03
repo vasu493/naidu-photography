@@ -1,5 +1,8 @@
 import { useState } from "react";
 import { MapPin, Phone, Mail, Send, Loader2, CheckCircle, AlertCircle } from "lucide-react";
+import { FaWhatsapp, FaInstagram, FaFacebook, FaYoutube } from "react-icons/fa";
+import { motion } from "framer-motion";
+import PageTransition from "@/components/PageTransition";
 
 type FormStatus = "idle" | "sending" | "success" | "error";
 
@@ -35,25 +38,18 @@ export default function Contact() {
   };
 
   return (
-    <div>
-      {/* Page Header */}
-      <div
-        className="relative h-48 sm:h-64 md:h-72 flex items-end pb-8 md:pb-10 bg-cover bg-center"
-        style={{ backgroundImage: "url('/img/breadcrumb-bg.jpg')" }}
-      >
-        <div className="absolute inset-0 bg-black/70" />
-        <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 w-full">
-          <p className="text-yellow-400 text-xs tracking-[0.3em] uppercase font-semibold mb-2">Reach Out</p>
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-white" style={{ fontFamily: "'Playfair Display', serif" }}>
-            Contact Us
-          </h1>
-        </div>
-      </div>
-
+    <PageTransition>
+      <div className="overflow-hidden">
       {/* Contact Info Cards */}
-      <section className="py-10 sm:py-14 bg-zinc-950">
+      <section className="pt-36 pb-10 sm:pb-14 bg-zinc-950">
         <div className="max-w-7xl mx-auto px-5 sm:px-6">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <motion.div 
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8 }}
+            className="grid grid-cols-1 sm:grid-cols-3 gap-4"
+          >
             {/* Address */}
             <div className="group flex items-start gap-4 p-5 border border-white/10 hover:border-yellow-400/40 transition-all bg-zinc-900/50">
               <div className="w-11 h-11 border border-yellow-400/30 flex items-center justify-center flex-shrink-0 group-hover:bg-yellow-400 group-hover:border-yellow-400 transition-all duration-300">
@@ -87,7 +83,7 @@ export default function Contact() {
                 <p className="text-white/50 text-xs leading-relaxed break-all">naiduphotography1@gmail.com</p>
               </div>
             </a>
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -97,7 +93,13 @@ export default function Contact() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
 
             {/* Map — stacks below form on mobile, appears first on desktop */}
-            <div className="order-2 lg:order-1 overflow-hidden border border-white/10" style={{ minHeight: "300px" }}>
+            <motion.div 
+              initial={{ opacity: 0, x: -40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.8 }}
+              className="order-2 lg:order-1 overflow-hidden border border-white/10" style={{ minHeight: "300px" }}
+            >
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.227641306669!2d82.87859357513572!3d17.44403500145756!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a39a1c4f113efd9%3A0xcdf81ddf010d843f!2sNaidu%20Photography!5e0!3m2!1sen!2sin!4v1713511407765!5m2!1sen!2sin"
                 width="100%"
@@ -108,10 +110,16 @@ export default function Contact() {
                 referrerPolicy="no-referrer-when-downgrade"
                 title="Naidu Photography Location"
               />
-            </div>
+            </motion.div>
 
             {/* Form — appears first on mobile */}
-            <div className="order-1 lg:order-2">
+            <motion.div 
+              initial={{ opacity: 0, x: 40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.8 }}
+              className="order-1 lg:order-2"
+            >
               <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white mb-1.5" style={{ fontFamily: "'Playfair Display', serif" }}>
                 Get in Touch
               </h3>
@@ -194,27 +202,50 @@ export default function Contact() {
               </form>
 
               {/* Quick contact strip */}
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-3 mt-6 pt-6 border-t border-white/10">
+              <div className="grid grid-cols-2 gap-3 mt-6 pt-6 border-t border-white/10">
                 <a
                   href="https://wa.me/919502004542"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-green-400 text-xs font-semibold hover:text-green-300 transition-colors"
+                  className="flex items-center justify-center gap-2 p-3.5 bg-zinc-900/80 border border-white/10 hover:bg-[#25D366] hover:border-[#25D366] text-white/70 hover:text-white transition-all duration-300 text-xs font-semibold uppercase tracking-widest"
                 >
-                  <svg viewBox="0 0 32 32" className="w-4 h-4" fill="currentColor">
-                    <path d="M16 0C7.163 0 0 7.163 0 16c0 2.822.736 5.477 2.027 7.788L0 32l8.424-2.009A15.942 15.942 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm7.27 19.442c-.398-.199-2.355-1.162-2.72-1.295-.365-.133-.631-.199-.897.2-.266.398-1.03 1.295-1.263 1.56-.232.265-.465.299-.863.1-.398-.2-1.682-.62-3.203-1.978-1.184-1.056-1.983-2.361-2.215-2.759-.232-.398-.025-.613.175-.811.18-.178.398-.465.597-.697.2-.232.266-.398.399-.664.132-.265.066-.498-.034-.697-.1-.2-.897-2.162-1.23-2.96-.323-.778-.651-.672-.897-.685l-.764-.013c-.266 0-.697.1-1.063.498-.365.398-1.395 1.362-1.395 3.324s1.429 3.854 1.628 4.12c.2.265 2.812 4.292 6.813 6.019.952.411 1.695.657 2.274.84.955.304 1.824.261 2.511.159.766-.115 2.355-.963 2.688-1.893.332-.93.332-1.727.232-1.893-.1-.166-.365-.265-.763-.464z" />
-                  </svg>
-                  WhatsApp Us
+                  <FaWhatsapp className="w-4 h-4" />
+                  WhatsApp
                 </a>
-                <a href="https://www.instagram.com/naiduphotography1/" target="_blank" rel="noopener noreferrer" className="text-white/40 hover:text-yellow-400 text-xs tracking-widest uppercase transition-colors">Instagram</a>
-                <a href="https://www.facebook.com/naiduphotography1" target="_blank" rel="noopener noreferrer" className="text-white/40 hover:text-yellow-400 text-xs tracking-widest uppercase transition-colors">Facebook</a>
-                <a href="https://www.youtube.com/@Naiduphotography" target="_blank" rel="noopener noreferrer" className="text-white/40 hover:text-yellow-400 text-xs tracking-widest uppercase transition-colors">YouTube</a>
+                <a
+                  href="https://www.instagram.com/naiduphotography1/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 p-3.5 bg-zinc-900/80 border border-white/10 hover:bg-[#E1306C] hover:border-[#E1306C] text-white/70 hover:text-white transition-all duration-300 text-xs font-semibold uppercase tracking-widest"
+                >
+                  <FaInstagram className="w-4 h-4" />
+                  Instagram
+                </a>
+                <a
+                  href="https://www.facebook.com/naiduphotography1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 p-3.5 bg-zinc-900/80 border border-white/10 hover:bg-[#1877F2] hover:border-[#1877F2] text-white/70 hover:text-white transition-all duration-300 text-xs font-semibold uppercase tracking-widest"
+                >
+                  <FaFacebook className="w-4 h-4" />
+                  Facebook
+                </a>
+                <a
+                  href="https://www.youtube.com/@Naiduphotography"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 p-3.5 bg-zinc-900/80 border border-white/10 hover:bg-[#FF0000] hover:border-[#FF0000] text-white/70 hover:text-white transition-all duration-300 text-xs font-semibold uppercase tracking-widest"
+                >
+                  <FaYoutube className="w-4 h-4" />
+                  YouTube
+                </a>
               </div>
-            </div>
+            </motion.div>
 
           </div>
         </div>
       </section>
-    </div>
+      </div>
+    </PageTransition>
   );
 }

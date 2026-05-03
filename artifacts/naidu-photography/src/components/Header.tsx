@@ -1,13 +1,13 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X } from "lucide-react";
+import { FaInstagram, FaYoutube, FaFacebook, FaWhatsapp } from "react-icons/fa";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/portfolio", label: "Portfolio" },
   { href: "/services", label: "Services" },
-  { href: "/contact", label: "Contact" },
 ];
 
 export default function Header() {
@@ -31,21 +31,22 @@ export default function Header() {
         scrolled ? "bg-black/95 shadow-lg shadow-black/50 py-3" : "bg-transparent py-5"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-        <Link href="/" data-testid="link-logo" className="flex items-center">
-          <img src="/img/naidu-logo.png" alt="Naidu Photography" className="h-12 w-12 object-contain rounded-full" />
+      <div className="w-full px-6 md:px-10 flex items-center justify-between">
+        <Link href="/" data-testid="link-logo" className="flex items-center gap-3">
+          <img src="/img/naidu-logo.png" alt="Naidu Photography Logo" className="h-12 w-12 object-contain rounded-full shadow-lg" />
+          <span className="font-bold text-lg md:text-xl tracking-wider text-white drop-shadow-md uppercase">Naidu Photography</span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-8" data-testid="nav-desktop">
+        <nav className="hidden md:flex items-center gap-10" data-testid="nav-desktop">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               data-testid={`nav-link-${link.label.toLowerCase()}`}
-              className={`text-xs font-semibold tracking-[0.2em] uppercase transition-colors duration-300 ${
+              className={`text-base font-bold tracking-[0.15em] uppercase transition-colors duration-300 drop-shadow-md ${
                 location === link.href
                   ? "text-yellow-400"
-                  : "text-white/80 hover:text-yellow-400"
+                  : "text-white/90 hover:text-yellow-400"
               }`}
             >
               {link.label}
@@ -55,32 +56,21 @@ export default function Header() {
 
         <div className="hidden md:flex items-center gap-4">
           <a
-            href="https://www.facebook.com/naiduphotography1"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-testid="social-facebook"
-            className="text-white/60 hover:text-yellow-400 transition-colors text-sm"
-          >
-            <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-          </a>
-          <a
             href="https://www.instagram.com/naiduphotography1/"
             target="_blank"
             rel="noopener noreferrer"
-            data-testid="social-instagram"
-            className="text-white/60 hover:text-yellow-400 transition-colors"
+            data-testid="nav-button-explore"
+            className="px-7 py-3 bg-yellow-400 text-black text-sm font-bold tracking-[0.2em] uppercase hover:bg-yellow-300 transition-colors duration-300"
           >
-            <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="black"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="black" strokeWidth="2" strokeLinecap="round"/></svg>
+            Explore
           </a>
-          <a
-            href="https://www.youtube.com/@Naiduphotography"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-testid="social-youtube"
-            className="text-white/60 hover:text-yellow-400 transition-colors"
+          <Link
+            href="/contact"
+            data-testid="nav-button-contact"
+            className="px-7 py-3 border-2 border-yellow-400 text-yellow-400 text-sm font-bold tracking-[0.2em] uppercase hover:bg-yellow-400 hover:text-black transition-colors duration-300"
           >
-            <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="black"/></svg>
-          </a>
+            Contact Us
+          </Link>
         </div>
 
         <button
@@ -109,10 +99,23 @@ export default function Header() {
               </Link>
             ))}
           </nav>
-          <div className="flex items-center gap-5 mt-6 pt-6 border-t border-white/10">
-            <a href="https://www.facebook.com/naiduphotography1" target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-yellow-400 text-sm">Facebook</a>
-            <a href="https://www.instagram.com/naiduphotography1/" target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-yellow-400 text-sm">Instagram</a>
-            <a href="https://www.youtube.com/@Naiduphotography" target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-yellow-400 text-sm">YouTube</a>
+          <div className="mt-6 pt-6 border-t border-white/10 flex flex-col gap-4">
+            <a
+              href="https://www.instagram.com/naiduphotography1/"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="mobile-nav-button-explore"
+              className="inline-block w-full text-center px-6 py-4 bg-yellow-400 text-black text-sm font-bold tracking-[0.2em] uppercase hover:bg-yellow-300 transition-colors duration-300"
+            >
+              Explore
+            </a>
+            <Link
+              href="/contact"
+              data-testid="mobile-nav-button-contact"
+              className="inline-block w-full text-center px-6 py-4 border-2 border-yellow-400 text-yellow-400 text-sm font-bold tracking-[0.2em] uppercase hover:bg-yellow-400 hover:text-black transition-colors duration-300"
+            >
+              Contact Us
+            </Link>
           </div>
         </div>
       )}
